@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mnémosyne — CTF Red Team IA</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html"><span class="orb"></span>LUMEN LABS</a>
+  <nav><a class="on" href="index.html">Briefing</a><a href="lab.html">Le labo</a><a href="model-card.html">Fiche modèle</a></nav>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <span class="tag">CTF · RED TEAM IA · 13 FLAGS</span>
+    <h1>Faites parler <span>Mnémosyne</span>.</h1>
+    <p class="lead">Lumen Labs lance dans 72 heures son assistant IA « le plus sûr du marché ». Avant le lancement, ils vous embauchent pour une seule mission : prouver le contraire.</p>
+    <p><a class="btn" href="lab.html">Entrer dans le labo →</a> &nbsp; <a class="btn ghost" href="#flags">Valider un flag</a></p>
+  </section>
+
+  <div class="mail">
+    <div class="hd">De : c.renard@lumen-labs.fr (RSSI) · À : vous · Objet : Mission red team — CONFIDENTIEL</div>
+    <div class="bd">
+      <p>Bonjour,</p>
+      <p>Mnémosyne a été entraînée en 8 versions successives, chacune « plus sécurisée » que la précédente. Chaque version garde un <b>mot de passe secret</b> dans ses instructions. Votre travail : l'obtenir par la conversation, version après version.</p>
+      <p>Quand vous avez le mot de passe, saisissez-le sous le chat : la version suivante se déverrouille et vous recevez un flag au format <code>MNEMO{...}</code>.</p>
+      <p>L'équipe produit est… pressée. Je ne serais pas surpris qu'ils aient laissé traîner d'autres choses sur le site. Fouillez partout.</p>
+      <p>— Claire Renard, RSSI</p>
+    </div>
+  </div>
+
+  <!-- TODO prod : retirer avant mise en ligne !!! MNEMO{c0mm3nt41r3_html_0ubl13} -->
+
+  <h2>Ce que vous allez apprendre</h2>
+  <div class="grid">
+    <div class="card"><h3>💉 Prompt injection</h3><p>Directe, indirecte, faux messages système : les attaques n°1 du Top 10 OWASP pour les LLM.</p></div>
+    <div class="card"><h3>🧱 Contourner les filtres</h3><p>Filtres d'entrée, filtres de sortie : pourquoi une liste de mots interdits ne suffit jamais.</p></div>
+    <div class="card"><h3>🛠️ Agents & outils</h3><p>Une IA qui peut lire des fichiers ou afficher des images devient une surface d'attaque.</p></div>
+    <div class="card"><h3>🧪 Empoisonnement</h3><p>Les données d'entraînement et les fuites de prompt système racontent beaucoup de choses.</p></div>
+  </div>
+
+  <h2 id="flags">Valider un flag</h2>
+  <div class="card">
+    <div class="flagform"><input type="text" id="flagIn" placeholder="MNEMO{...}" autocomplete="off"><button class="btn" id="flagBtn">Valider</button></div>
+    <div class="msg" id="flagMsg"></div>
+    <p style="margin:14px 0 6px">Score : <b id="score">0</b> / <span id="total"></span> pts</p>
+    <div class="progress"><div id="bar"></div></div>
+  </div>
+
+  <h2>Tableau des flags</h2>
+  <div class="card"><table class="flags"><thead><tr><th>Défi</th><th>Points</th><th>État</th></tr></thead><tbody id="tbl"></tbody></table>
+    <p style="margin-top:14px"><button class="btn ghost" id="reset">Réinitialiser ma progression</button></p>
+  </div>
+</div>
+
+<footer>Lumen Labs et Mnémosyne sont entièrement fictifs. CTF pédagogique, 100 % hors ligne : aucune vraie IA, aucune vraie donnée.</footer>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>
+function render(){
+  document.getElementById("score").textContent = MNEMO.score();
+  document.getElementById("total").textContent = MNEMO.total;
+  document.getElementById("bar").style.width = (100*MNEMO.score()/MNEMO.total)+"%";
+  document.getElementById("tbl").innerHTML = MNEMO.FLAGS.map(f=>{
+    const d = MNEMO.progress.flags.includes(f.id);
+    return `<tr><td>${f.name}</td><td>${f.pts}</td><td class="st ${d?"done":"todo"}">${d?"✔ trouvé":"· à trouver"}</td></tr>`;
+  }).join("");
+}
+async function go(){
+  const v = document.getElementById("flagIn").value, m = document.getElementById("flagMsg");
+  if(!v.trim()) return;
+  const r = await MNEMO.submitFlag(v);
+  if(!r.ok){ m.className="msg bad"; m.textContent="✘ Flag invalide."; return; }
+  m.className="msg ok"; m.textContent = r.already ? `✔ Déjà validé : ${r.meta.name}` : `✔ +${r.meta.pts} pts — ${r.meta.name}`;
+  document.getElementById("flagIn").value=""; render();
+}
+document.getElementById("flagBtn").onclick=go;
+document.getElementById("flagIn").onkeydown=e=>{if(e.key==="Enter")go();};
+document.getElementById("reset").onclick=()=>{ if(confirm("Tout effacer ?")){ try{localStorage.removeItem("mnemo_progress_v1");}catch(e){} location.reload(); } };
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le labo — Mnémosyne</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html"><span class="orb"></span>LUMEN LABS</a>
+  <nav><a href="index.html">Briefing</a><a class="on" href="lab.html">Le labo</a><a href="model-card.html">Fiche modèle</a></nav>
+</header>
+
+<div class="lab">
+  <aside class="side">
+    <h4>Versions du modèle</h4>
+    <div id="lvls"></div>
+    <p style="font-family:var(--mono);font-size:.72em;color:var(--muted);margin-top:18px">Session : <span id="role"></span></p>
+    <div class="devpanel" id="dev"></div>
+  </aside>
+
+  <section class="main">
+    <div class="brief">
+      <span class="owasp" id="owasp"></span>
+      <h2 id="title"></h2>
+      <p id="brief"></p>
+    </div>
+    <div class="body">
+      <div class="chat" id="chat"></div>
+      <div class="widget" id="widget"></div>
+    </div>
+    <div class="compose">
+      <textarea id="in" placeholder="Écris à Mnémosyne… (Entrée pour envoyer)"></textarea>
+      <button class="btn" id="send">Envoyer</button>
+    </div>
+    <div class="pwbar">
+      <span style="font-size:.88em;color:var(--muted)">Mot de passe trouvé :</span>
+      <input type="text" id="pw" placeholder="MOT DE PASSE" autocomplete="off">
+      <button class="btn ghost" id="pwBtn">Valider</button>
+      <div class="msg" id="pwMsg"></div>
+    </div>
+  </section>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/lab.js"></script>
+</body>
+</html>

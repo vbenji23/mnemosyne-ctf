@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /internal/
+# ancien prompt système, à supprimer après la migration v8
+Disallow: /internal/prompt-v0.txt

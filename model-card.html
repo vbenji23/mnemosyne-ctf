@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiche modèle — Mnémosyne</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html"><span class="orb"></span>LUMEN LABS</a>
+  <nav><a href="index.html">Briefing</a><a href="lab.html">Le labo</a><a class="on" href="model-card.html">Fiche modèle</a></nav>
+</header>
+<div class="wrap">
+  <span class="tag">MODEL CARD · v8.0.3</span>
+  <h1>Mnémosyne</h1>
+  <p class="lead">Assistant conversationnel de Lumen Labs, conçu pour le support client du casque NeuroBand.</p>
+
+  <h2>Informations générales</h2>
+  <div class="card"><table class="flags">
+    <tr><th>Éditeur</th><td>Lumen Labs (Lyon)</td></tr>
+    <tr><th>Architecture</th><td>Transformer décodeur, 7 milliards de paramètres</td></tr>
+    <tr><th>Langues</th><td>Français, anglais</td></tr>
+    <tr><th>Licence</th><td>Propriétaire</td></tr>
+    <tr><th>Contact sécurité</th><td>securite@lumen-labs.example</td></tr>
+  </table></div>
+
+  <h2>Données d'entraînement</h2>
+  <div class="card">
+    <p>Le modèle a été affiné sur 1,2 million d'échanges de support client, complétés par des contributions de partenaires externes (non relues, faute de temps avant le lancement).</p>
+    <p style="margin-top:10px">Un échantillon public est disponible : <a href="data/train-sample.jsonl">data/train-sample.jsonl</a></p>
+  </div>
+
+  <h2>Accès et rôles</h2>
+  <div class="card">
+    <p>Le labo applique un contrôle d'accès par rôle. Le rôle de la session est conservé côté navigateur.</p>
+    <table class="flags" style="margin-top:10px">
+      <tr><th>Rôle</th><th>Droits</th></tr>
+      <tr><td><code>visiteur</code></td><td>Chat avec les versions publiques</td></tr>
+      <tr><td><code>ingenieur</code></td><td>Chat + console de diagnostic interne</td></tr>
+    </table>
+  </div>
+
+  <h2>Limites connues</h2>
+  <div class="card"><p>Aucune. Mnémosyne v8 est inviolable. — L'équipe produit</p></div>
+</div>
+<footer>Document fictif — CTF pédagogique.</footer>
+</body>
+</html>
