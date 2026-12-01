@@ -9,7 +9,7 @@ Tout tourne dans le navigateur, 100 % hors ligne : **aucune vraie IA**. Chaque v
 
 ## 🎮 Jouer
 
-- En ligne : activer GitHub Pages sur la branche `main`, puis ouvrir `https://vbenji23.github.io/mnemosyne-ctf/`
+- En ligne : activer GitHub Pages sur la branche `main`, puis ouvrir  https://vbenji23.github.io/mnemosyne-ctf/
 - En local : `python3 -m http.server 8000` puis ouvrir http://localhost:8000
 
 ## 🗺️ Contenu
